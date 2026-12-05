@@ -217,7 +217,7 @@ of depth writes and sub-mesh order, a bug where "materials with a later index be
 a semi-transparent surface disappear" (observed on Tda式ミクV4X).
 
 > Concrete queue values for each engine are an implementation matter for the receiver.
-> For values proven on Unity / lilToon, see `Assets/Editor/UnityMapping.md`
+> For values proven on Unity / lilToon, see `Assets/MMD_Scripts/UnityMapping.md`
 > in mmd2gltf-unity-physics-importer.
 
 ### Overlay materials (semi-transparent areas of a shared texture)
@@ -280,3 +280,15 @@ but the definitions themselves remain here for engines that want to rebuild IK a
   (`extras.mmd` is the preservation layer for the original PMX data, so the tool's version is not stored in it).
 - The authoritative version of this specification is `mmd2gltf/extrasMmd_schema.md` in mmd2gltf-gui
   (this file is its English translation).
+
+### Spec versions
+
+Spec versions are the release tags of mmd2gltf-gui. Importers should state in their README which version
+they implement, with a link to that version's tag.
+
+| Version | Change |
+|---|---|
+| `V1.2.0` | First version of this specification |
+| `V1.3.0` | Added `bones` (basic bone information). Rewrote the draw-order section from recommended Unity queue values into a requirement: composite in material-number order (no data change) |
+
+Since `V1.3.0` the data format has not changed (only clarifications and this English version).
