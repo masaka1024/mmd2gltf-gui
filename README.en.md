@@ -31,11 +31,12 @@
 > | Convert (C#, with built-in physics bake) | [mmd2gltf-cs](https://github.com/masaka1024/mmd2gltf-cs) — same output format as gui; bakes secondary motion with the in-house engine |
 > | Run it in Unity | [mmd2gltf-unity-physics-importer](https://github.com/masaka1024/mmd2gltf-unity-physics-importer) — Editor extension. Bundled Bullet-compatible engine (no PhysX) |
 > | Run it in Unreal Engine 5 | [mmd2gltf-ue5-physics-importer](https://github.com/masaka1024/mmd2gltf-ue5-physics-importer) — C++ plugin. C++ port of the same engine (no Chaos) |
-> | Run it in Blender | `mmd2gltf-blender-physics-importer` (coming soon) — Add-on. Wires up Blender's built-in Bullet |
-> | (Library) the physics engine itself | [mmd2gltf-cs-physics](https://github.com/masaka1024/mmd2gltf-cs-physics) — Bullet 2.75-compatible engine used by cs / Unity / UE5. Not used directly |
+> | Run it in Blender | [mmd2gltf-blender-physics-importer](https://github.com/masaka1024/mmd2gltf-blender-physics-importer) — Add-on. Ships a C++ build of the same engine (Blender's built-in Bullet is also selectable) |
+> | View it in a browser / on the desktop | [FacetGL](https://github.com/masaka1024/facetgl) — Viewer (web version available). Opens `.glb` files with `extras.mmd` in MMD shading, and runs physics (experimental) on the same engine |
+> | (Library) the physics engine itself | [mmd2gltf-cs-physics](https://github.com/masaka1024/mmd2gltf-cs-physics) — Bullet 2.75-compatible engine used by cs / Unity (UE5, Blender and FacetGL use ports of it). Not used directly |
 > | (Separate route) export glTF/FBX from Blender's mmd_tools | [mmd-to-gltf-exporter](https://github.com/masaka1024/mmd-to-gltf-exporter) — no `extras.mmd` (physics is not rebuilt) |
 >
-> Secondary-motion behavior matches between Unity and UE5 because they share the same engine. The Blender version drives Blender's built-in Bullet, so the motion is close but not identical.
+> Secondary-motion behavior matches across Unity, UE5 and Blender (default in-house engine) because they share the same engine. In Blender, the in-house engine is available only on Windows x64 and macOS arm64; elsewhere (Intel Mac, Linux, etc.) it falls back to Blender's built-in Bullet automatically. In Bullet mode the motion is close but not identical.
 >
 > **This repository**: The **Python** converter (Windows EXE available). This is where the `.glb` is produced. Start here.
 <!-- mmd2gltf-ecosystem:end -->
