@@ -34,7 +34,6 @@
 > | Blender で動かす | [mmd2gltf-blender-physics-importer](https://github.com/masaka1024/mmd2gltf-blender-physics-importer) — アドオン。同じエンジンの C++ 版を同梱(Blender 内蔵の Bullet 方式も選択可) |
 > | ブラウザ / デスクトップで見る | [FacetGL](https://github.com/masaka1024/facetgl) — ビューア(Web 版あり)。`extras.mmd` 付きの `.glb` を MMD 表示で開き、物理(試験機能)も同じエンジンで動かす |
 > | (ライブラリ)物理エンジン本体 | [mmd2gltf-cs-physics](https://github.com/masaka1024/mmd2gltf-cs-physics) — cs / Unity が使う Bullet 2.75 互換エンジン(UE5・Blender・FacetGL はその移植)。直接は使いません |
-> | (別ルート)Blender の mmd_tools から glTF/FBX を出す | [mmd-to-gltf-exporter](https://github.com/masaka1024/mmd-to-gltf-exporter) — `extras.mmd` は付きません(物理の再構築は対象外) |
 >
 > 揺れ物の挙動は、Unity・UE5・Blender(既定の自作エンジン)が同じエンジンを使うため一致します。ただし Blender の自作エンジンは Windows x64 / macOS arm64 のみで、それ以外(Intel Mac・Linux など)では自動で Blender 内蔵の Bullet 方式になります。Bullet 方式では、動きは近いものの完全には一致しません。
 >
