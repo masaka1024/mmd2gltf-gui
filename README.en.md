@@ -37,6 +37,8 @@
 >
 > Secondary-motion behavior matches across Unity, UE5 and Blender (default in-house engine) because they share the same engine. In Blender, the in-house engine is available only on Windows x64 and macOS arm64; elsewhere (Intel Mac, Linux, etc.) it falls back to Blender's built-in Bullet automatically. In Bullet mode the motion is close but not identical.
 >
+> Full picture (data flow, how the physics engine is ported, which schema version each repository supports): [ECOSYSTEM.en.md](ECOSYSTEM.en.md)
+>
 > **This repository**: The **Python** converter (Windows EXE available). This is where the `.glb` is produced. Start here.
 <!-- mmd2gltf-ecosystem:end -->
 
