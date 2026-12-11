@@ -130,6 +130,24 @@ All joints are `type: 0` (6DOF spring constraint). Each connects two rigid bodie
 
 ---
 
+## A note on building with an engine's built-in physics
+
+The next two sections describe how to build the physics with the **built-in physics engine**
+of Unity or Unreal Engine (PhysX / Chaos). Secondary motion will work this way,
+but **it will not move the same way as it does in MMD**.
+
+`physicsGltf` carries only the **definitions** of rigid bodies and joints (shape, mass, limits,
+spring constants and so on). It does not carry **how they are solved** (the solver).
+MMD's motion depends on how Bullet 2.75 solves these constraints, so the same definitions
+handed to a different solver give motion that is close but not identical.
+
+If you need motion close to MMD, use one of the importers that bundle
+[mmd2gltf-cs-physics](https://github.com/masaka1024/mmd2gltf-cs-physics), a Bullet 2.75-compatible
+physics engine ([Unity](https://github.com/masaka1024/mmd2gltf-unity-physics-importer) /
+[UE5](https://github.com/masaka1024/mmd2gltf-ue5-physics-importer) /
+[Blender](https://github.com/masaka1024/mmd2gltf-blender-physics-importer)).
+These read the raw data (`rigidBodies` / `joints`), not `physicsGltf`.
+
 ## Building it in Unity (example)
 
 1. Import the glTF/GLB and obtain the skeleton.
