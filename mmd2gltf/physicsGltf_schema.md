@@ -125,6 +125,22 @@ mmd2gltf は、MMD（PMX）の剛体・ジョイント情報を glTF 出力の `
 
 ---
 
+## エンジン標準の物理で組む場合の注意
+
+以下の 2 節は、Unity / Unreal Engine **標準の物理エンジン**（PhysX / Chaos）で組む場合の手順です。
+この方法でも揺れものは動きますが、**MMD と同じ揺れ方にはなりません**。
+
+`physicsGltf` が持つのは剛体とジョイントの**定義**（形・質量・制限・ばね定数など）だけで、
+それを**どう解くか**（ソルバ）は含みません。MMD の揺れ方は Bullet 2.75 の解き方に依存しているため、
+同じ定義を別のソルバに渡すと、動きは近くても一致はしません。
+
+MMD に近い揺れ方が必要な場合は、Bullet 2.75 互換の物理エンジン
+[mmd2gltf-cs-physics](https://github.com/masaka1024/mmd2gltf-cs-physics) を同梱した
+各インポーター（[Unity](https://github.com/masaka1024/mmd2gltf-unity-physics-importer) /
+[UE5](https://github.com/masaka1024/mmd2gltf-ue5-physics-importer) /
+[Blender](https://github.com/masaka1024/mmd2gltf-blender-physics-importer)）を使ってください。
+これらは `physicsGltf` ではなく、生データ（`rigidBodies` / `joints`）を読みます。
+
 ## Unity での組み方（例）
 
 1. glTF/GLB をインポートし、スケルトンを取得。
